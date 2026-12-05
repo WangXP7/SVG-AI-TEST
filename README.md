@@ -25,7 +25,7 @@
 | 案例 | 题目 | 形式 | 覆盖模型 / Agent |
 |---|---|---|---|
 | 一 · 复杂多层 SVG | 超长提示词：四发客机 + 孙悟空 + 鹈鹕骑车 + 北极熊 + 秦始皇 + 递归玻璃球等 60 余项硬约束 | SVG / 文生图 / 视频 | ZCode·GLM-5.3-Flash、WorkBuddy·DS4.1-Flash、WorkBuddy·SpaceBunny、豆包 DB 2.1 Pro、Qwen 3.8 Max、GPT-6 Astra Mid、Qoder·Qwen3.8-Flash、DeepSeek 网页版、MiniMax、GPT 文生图、Pavo Agens Video 2.5 |
-| 二 · 鹈鹕骑自行车 | 「海风骑行」：系围巾的鹈鹕骑珊瑚红自行车穿过海边风景 | SVG / 动图 / 图片 / 交互 HTML | 基准原创、GLM-5.1、GPT-4o、GPT-5、GPT-5 mini、GPT-6 Astra、WorkBuddy·DS v4.1 Flash（含 3D 双版）、Luna 5.6 xhigh |
+| 二 · 鹈鹕骑自行车 | 「海风骑行」：系围巾的鹈鹕骑珊瑚红自行车穿过海边风景 | SVG / 动图 / 图片 / 交互 HTML | 基准原创、GLM-5.1、GPT-4o、GPT-5、GPT-5 mini、GPT-6 Astra、WorkBuddy·DS v4.1 Flash（含 3D 双版 + 手写 3D SVG）、Luna 5.6 xhigh |
 | 三 · 黑悟空风成图 | 「黑悟空风格性感美女」同题成图 + 评分对比报告 | 图片 | ChatGPT·5.6 Sol xhigh、Qwen 3.8 Max、WorkBuddy·KimiK3、Trae·Seedream、WorkBuddy·Hy3 |
 
 所有文件按原目录原文件名存档，保证可溯源；主页按「案例 → Agent/模型」分类展示，SVG / 图片 / 视频均可在线预览与下载。

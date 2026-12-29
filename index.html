@@ -91,7 +91,13 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:26px 0 40px;colo
 #case4 details pre{padding:10px;border:1px solid var(--line);border-radius:10px}
 .compare-bar:not([hidden]){display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;align-items:center}
 .compare-bar details[open]{flex-basis:100%}
-#case4 .case-h a{font-size:14px}
+#case4 .portrait-resources{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px}
+#case4 .portrait-resources a{font-size:14px;white-space:nowrap;padding:6px 0}
+#case4 .portrait-resources .layer-demo{
+  border-radius:999px;background:#304d81;border:1px solid #82b1ff;
+  padding:6px 15px;color:white;font-weight:600
+}
+#case4 .portrait-resources .layer-demo:hover{background:#3e619c;text-decoration:none}
 .portrait-controls{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .portrait-controls button,.portrait-close{
   font:inherit;font-size:14px;line-height:1.4;color:#c6d2ea;cursor:pointer;
@@ -134,7 +140,9 @@ body:has(#portrait-dialog[open]){overflow:hidden}
   #case4{padding-top:15px}
   #case4 h2{font-size:19px}
   #case4 .case-h{gap:4px}
-  #case4 .case-h a{font-size:12px}
+  #case4 .portrait-resources{gap:4px 12px}
+  #case4 .portrait-resources a{font-size:12px}
+  #case4 .portrait-resources .layer-demo{padding:5px 10px}
   #case4 .case-desc{font-size:12px}
   #case4 details summary{font-size:12px;padding:1px 0}
   #case4 .portrait-controls{justify-content:space-between}
@@ -173,7 +181,7 @@ body:has(#portrait-dialog[open]){overflow:hidden}
 <header class="wrap">
   <h1>SVG-AI-TEST</h1>
   <div class="sub">AI Agent × 大模型 交叉验证对比 —— 同一组题目，各家成品一览（SVG 源文件 · 渲染图片 · 生成视频 · 交互页）</div>
-  <div class="stats"><span>4 个测试案例 · 25+ 组 Agent / 模型 · 23 份 SVG · 24 张图片/动图 · 2 段视频 · 5 个交互页 · 4 份文档 · 共约 48 MB</span></div>
+  <div class="stats"><span>4 个测试案例 · 25+ 组 Agent / 模型 · 23 份 SVG · 25 张图片/动图 · 2 段视频 · 6 个交互页 · 5 份文档 · 共约 50 MB</span></div>
 </header>
 <nav><div class="wrap">
   <a class="case" href="#case1">案例一 · 复杂多层 SVG<span>（大秦御号客机）</span></a>
@@ -485,7 +493,11 @@ Qwen 与 ChatGPT 的纯视觉差距只有 0.4 分，属于同一梯队：Qwen �
 <section id="case4">
   <div class="case-h">
     <h2>🎨 案例四 · 蒙娜丽莎</h2>
-    <a href="https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg" target="_blank" rel="noopener">原作参考 ↗</a>
+    <div class="portrait-resources">
+      <a class="layer-demo" href="case4-mona-lisa/Mona-Lisa-Layers.html" target="_blank" rel="noopener">交互拆解 ↗</a>
+      <a href="https://github.com/WangXP7/SVG-AI-TEST/blob/main/case4-mona-lisa/Mona-Lisa-Guide.md" target="_blank" rel="noopener">阅读图文（MD）↗</a>
+      <a href="https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg" target="_blank" rel="noopener">原作参考 ↗</a>
+    </div>
   </div>
   <p class="case-desc">选择部位同步对照。点图放大后可切换版本。</p>
   <div class="compare-bar">

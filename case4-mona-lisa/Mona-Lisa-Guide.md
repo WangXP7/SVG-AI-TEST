@@ -2,6 +2,57 @@
 
 [打开交互拆解](https://wangxp7.github.io/SVG-AI-TEST/case4-mona-lisa/Mona-Lisa-Layers.html) · [对照原版和精修版](https://wangxp7.github.io/SVG-AI-TEST/#case4) · [查看精修版 SVG](https://wangxp7.github.io/SVG-AI-TEST/case4-mona-lisa/Mona-Lisa-Refined.svg)
 
+[完整问答](Mona-Lisa-QA.md) · [两版统计 CSV](Mona-Lisa-Stats.csv) · [JavaScript 与 SVG 的关系](#javascript-与-svg-的关系)
+
+## 从空白画布看完整幅画
+
+打开[逐笔播放与图层拆解](https://wangxp7.github.io/SVG-AI-TEST/case4-mona-lisa/Mona-Lisa-Layers.html)会自动从空白画布开始。可以把 HTML 单独保存在本地，断网后直接用浏览器打开。
+
+- **播放与定位**　点击「暂停」或「继续」，拖动进度条可前后定位。点「↻」从头播放，点「看完整效果」直接到最后一笔。
+- **速度**　标准时间轴约 1 分 53 秒，支持 0.25× 至 16×。远景中重复的树叶、水纹画得快，人物轮廓、眼神、微笑和手指画得慢。普通播放每帧可能显示多笔。选择「逐笔」，每秒最多显示 8 笔，每次只增加一个图形。
+- **逐笔检查**　点「上一笔」「下一笔」或按左右方向键，画面会停在相邻的笔触上。右侧给出该图形在精修版中的行号和源码。点击章节可以跳到对应部位。
+- **局部观察**　顶部的脸部、眼神、微笑、双手、全画保留了 34 个拆解阶段。点击「逐笔播放」回到全画重播。
+
+播放顺序取自精修版 SVG 的绘制顺序，时长由演示程序编排。这里每个绘图元素算一笔。精修版的 5,726 条路径里有 19 条用于定义裁切边界，不直接上色。实际绘制总数为 **5,707 条路径 + 3,278 个椭圆 + 6 个矩形 = 8,991 笔**。渐变、分组、滤镜和色标不重复计数。绘制大轮廓时可看到线条沿路径延伸、底色逐渐填入。结束时，临时的描边和透明度设置都会撤掉。
+
+## JavaScript 与 SVG 的关系
+
+**JavaScript 负责计算和写出图形，SVG 负责保存图形。** 以右眼为例，精修版第 9171 至 9188 行有 18 根短线。每根线的起点、长度和颜色都已写在文件里。浏览器打开 SVG 时直接读取它们。
+
+下面是一个简化示例，演示怎样用 JavaScript 把循环计算的结果写成 SVG。它说明生成方法，原画每根线的长度和角度还有细微变化。
+
+```js
+const cx = 483.37, cy = 330.18
+const marks = []
+for (let i = 0; i < 18; i++) {
+  const angle = 0.15 + i * Math.PI / 18
+  const cos = Math.cos(angle), sin = Math.sin(angle)
+  const x = (cx + 5.56 * cos).toFixed(3)
+  const y = (cy + 5.56 * sin).toFixed(3)
+  const dx = (2.1 * cos).toFixed(3)
+  const dy = (2.1 * sin).toFixed(3)
+  const color = i % 3 === 0 ? '#3e1d17' : '#ecac41'
+  marks.push(`<path d="M${x} ${y}l${dx} ${dy}" fill="none" stroke="${color}" stroke-width="0.46" opacity="0.135"/>`)
+}
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="473 320 21 21">
+  <ellipse cx="${cx}" cy="${cy}" rx="9.16" ry="9.3" fill="#744628"/>
+  ${marks.join('\n  ')}
+</svg>`
+console.log(svg)
+```
+
+把输出的 `<svg>…</svg>` 文本保存为 `iris.svg` 就能打开它。示例里的 `marks` 是临时的字符串数组。它保存了 18 条绘图指令，导出后文件里只留下 XML。下面这一笔则直接取自精修版第 9171 行。
+
+```svg
+<path d="M488.873 330.899l2.082 0.314" fill="none" stroke="#3e1d17" stroke-width="0.46" opacity="0.135"/>
+```
+
+大写 `M` 将画笔移到 (488.873, 330.899)。小写 `l` 表示从该处向右 2.082、向下 0.314 画一条线。浏览器在渲染时把几何形状、渐变和滤镜计算成屏幕像素。放大时可以按新的尺寸重新计算。
+
+演示页另外使用 JavaScript 读取内嵌的 SVG，控制播放时间、局部视图和源码高亮。关掉演示，单独打开原版或精修版 SVG，画作仍能完整显示。两份 SVG 的脚本数量都是 0。
+
+## 从脸部的四个阶段开始
+
 ![从左到右依次为脸部底色、明暗、眼睑与虹膜、微笑与收尾](Mona-Lisa-Steps.png)
 
 看第二格时，试着把注意力放在鼻梁上。这时还没画眼球和嘴唇，脸已经有了朝向。额头、面颊和眼窝的亮暗交界，决定了我们如何理解这张脸的形状。
@@ -106,22 +157,41 @@ Q464 444.9 467.7 441.5
 
 绘制期间用过原作像素、采样数组和渲染预览。成品 SVG 保存了曲线坐标、颜色、渐变色标、透明度、裁切形状和滤镜参数。颜色矩阵的 20 个数字描述一次通道变换，浏览器将同一套规则应用到噪声上。
 
-直接解析两份 SVG 的 XML，按元素标签统计，包含定义区中的元素。
+直接解析两份 SVG 的 XML，按元素标签统计，包含定义区中的元素。文件字节数以仓库中的 LF 换行版本为准。原版和精修版均为 960 × 1431。
+
+[下载统计 CSV](https://wangxp7.github.io/SVG-AI-TEST/case4-mona-lisa/Mona-Lisa-Stats.csv)
 
 | 元素 | 原版 | 精修版 |
 |---|---:|---:|
-| 路径 `path` | 5,710 | 5,726 |
-| 椭圆 `ellipse` | 3,062 | 3,278 |
-| 矩形 `rect` | 6 | 6 |
-| 径向渐变 `radialGradient` | 369 | 594 |
-| 线性渐变 `linearGradient` | 46 | 54 |
-| 色标 `stop` | 1,707 | 3,533 |
-| 分组 `g` | 121 | 140 |
-| 高斯模糊 `feGaussianBlur` | 32 | 119 |
-| 裁切 `clipPath` | 19 | 19 |
-| 图片元素 `image` 和 `feImage` | 0 | 0 |
-| 脚本 `script` | 0 | 0 |
-| 文件大小 | 1.17 MiB | 1.33 MiB |
+| 文件字节数 | 1,228,621 | 1,391,458 |
+| 文件大小 (MiB) | 1.17 | 1.33 |
+| 源码行数 | 9,475 | 10,065 |
+| 路径 path | 5,710 | 5,726 |
+| 定义区内的路径 | 19 | 19 |
+| 实际绘制的路径 | 5,691 | 5,707 |
+| 椭圆 ellipse | 3,062 | 3,278 |
+| 矩形 rect | 6 | 6 |
+| 实际绘制图形合计 | 8,759 | 8,991 |
+| 径向渐变 radialGradient | 369 | 594 |
+| 线性渐变 linearGradient | 46 | 54 |
+| 渐变合计 | 415 | 648 |
+| 渐变色标 stop | 1,707 | 3,533 |
+| 图形分组 g | 121 | 140 |
+| 裁切路径 clipPath | 19 | 19 |
+| 滤镜 filter | 33 | 120 |
+| 高斯模糊 feGaussianBlur | 32 | 119 |
+| 程序噪声 feTurbulence | 1 | 1 |
+| 颜色矩阵 feColorMatrix | 1 | 1 |
+| 嵌入或引用图像元素 image 与 feImage | 0 | 0 |
+| Base64 图片 | 0 | 0 |
+| 外部图片依赖 | 0 | 0 |
+| JavaScript 脚本 script | 0 | 0 |
+| 嵌入文档 foreignObject | 0 | 0 |
+| 单像素矩形 | 0 | 0 |
+| 风景组 landscape 的图形 | 6,319 | 6,319 |
+| 肖像组 portrait 的图形 | 316 | 316 |
+| 独立明暗组 light-and-shadow 的图形 | 0 | 108 |
+| 双手组 left-hand 与 right-hand 的图形 | 96 | 220 |
 
 两份文件都没有嵌入位图、Base64 图片、外链图片或逐像素 RGB 色表。六个矩形分别用于天空、两片湖面、栏杆、暗角和表面颗粒。元数据中的原作网址用于标明来源。
 

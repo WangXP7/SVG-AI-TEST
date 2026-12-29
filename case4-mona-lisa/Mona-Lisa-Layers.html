@@ -68,18 +68,118 @@ summary{cursor:pointer;color:#254b42;padding:8px 0;width:fit-content}
 .stage.wire svg .selected-stroke:is(ellipse){stroke-width:2!important}
 .stage.wire svg #landscape,.stage.wire svg #veil-and-hair,.stage.wire svg #gown,.stage.wire svg #near-cuff,.stage.wire svg #far-cuff{opacity:.37}
 @media(max-width:890px){main{width:min(94vw,680px)}.layout{display:block}.stage{flex:none;height:clamp(280px,55vh,600px)}.bar,.opts{padding:11px 15px}.opts{gap:16px}aside{min-height:0;gap:12px;padding:18px}.nav{gap:4px}header{gap:13px}nav{max-width:100%;flex:1 0 100%}nav button{flex:1;padding:7px 4px;font-size:14px}#steps button{padding:4px 8px}.nav button{padding:7px 13px}.nav #complete{padding:6px}#codebox pre{font-size:12px}h1{font-size:clamp(20px,5.4vw,29px)}.stage.wide{height:clamp(172px,48vw,355px)}.stage.square{height:clamp(225px,70vw,545px)}}
+
+.mode{display:flex;align-items:center;gap:4px;background:#e9e6db;border-radius:10px;padding:4px}
+.mode nav{padding:0}
+#movie{font-weight:600;border-radius:7px;color:var(--green);padding:7px 14px;line-height:1.55;white-space:nowrap}
+#movie[aria-pressed=true]{background:var(--green);color:#fff}
+#movie:before{content:'▶';font-size:.76em;vertical-align:1px;margin-right:7px}
+[hidden]{display:none!important}
+.movie .stage{height:clamp(400px,calc(100svh - 316px),758px);flex:1 0 auto;background:radial-gradient(ellipse,#3a4540,#142321 76%)}
+.movie .stage>svg{inset:12px;margin:auto;width:auto;height:calc(100% - 24px);max-width:calc(100% - 24px);aspect-ratio:960/1431;background:#fcf8ec;box-shadow:0 5px 22px #0006}
+.movie .stage.wire>svg{background:#26332e}
+.movie aside{min-height:0}
+#player{padding:2px 22px 10px;color:#f7efdb}
+#seek{width:100%;height:26px;margin:0;display:block;appearance:none;background:transparent;touch-action:pan-y;--played:0%}
+#seek::-webkit-slider-runnable-track{background:linear-gradient(to right,#e6c486 var(--played),#53615b var(--played));height:4px;border-radius:3px}
+#seek::-moz-range-track{height:4px;background:#53615b;border-radius:3px}
+#seek::-moz-range-progress{height:4px;background:#e6c486}
+#seek::-webkit-slider-thumb{appearance:none;width:14px;height:14px;background:#f6d69d;border-radius:50%;margin-top:-5px;box-shadow:0 0 0 3px #e2b76930}
+#seek::-moz-range-thumb{width:14px;height:14px;background:#f6d69d;border:0;border-radius:50%}
+.transport{display:flex;align-items:center;gap:12px;padding-top:3px}
+.transport button{display:flex;align-items:center;justify-content:center;gap:7px;line-height:36px;font-size:14px}
+#play{color:#172820;background:#f0d298;padding:0 17px;border-radius:20px;font-weight:600}
+#play:hover{background:#ffe2ab}
+#play:before{content:"";width:0;height:0;border-left:10px solid;border-top:6px solid transparent;border-bottom:6px solid transparent}
+#play.running:before{width:4px;height:12px;border:solid currentColor;border-width:0 3px;box-sizing:content-box}
+#restart{font:25px/1 Georgia,serif;width:34px;height:36px;border-radius:50%}
+#restart:hover{color:#f6d69d}
+#time{font:14px/1.5 Consolas,monospace;font-variant-numeric:tabular-nums}
+select{font:inherit;border:1px solid #ffffff42;border-radius:8px;background:#1e332e;color:#f8efd9;font-size:14px;padding:5px 6px;margin-left:auto;cursor:pointer;min-height:34px;max-width:105px}
+select:focus-visible{outline:3px solid #e1bf81;outline-offset:2px}
+#chapters{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+#chapters button{display:flex;align-items:center;justify-content:space-between;gap:4px;text-align:left;font-size:14px;padding:9px;border:1px solid var(--line);border-radius:8px}
+#chapters button:hover{border-color:#40695f}
+#chapters button[aria-pressed=true]{background:#e3f0e8;border-color:#40695f;color:#174237;font-weight:600}
+#chapters small{font:12px Consolas,monospace;color:#68756a}
+.movie #codebox pre{height:112px;overflow:auto;scrollbar-gutter:stable}
+.movie #explanation{min-height:5.55em}
+.movie #hint{min-height:3.4em}
+.movie #codebox>div{justify-content:space-between}
+section a{color:#21574b;text-underline-offset:3px}
+@media(max-width:1050px){nav button{padding:7px 10px}.movie #chapters button{font-size:13px;padding:8px 5px}}
+@media(max-width:890px){
+ .mode{width:100%;gap:1px}.mode nav{flex:1 1 auto;gap:1px}.mode #movie{font-size:14px;padding:7px 8px}
+ .movie .stage{flex:none;height:clamp(248px,min(53svh,133vw),600px)}
+ .movie #explanation,.movie #hint{min-height:0}
+ #player{padding:1px 14px 10px}
+ .transport{gap:9px}.transport select{font-size:14px}
+ .movie .stage>svg{inset:8px;height:calc(100% - 16px);max-width:calc(100% - 16px)}
+}
+@media(max-width:450px){
+ main{padding-top:12px}header{gap:9px;margin-bottom:12px}
+ .bar{padding:8px 13px}.opts{justify-content:space-between;padding:10px 12px;gap:4px;font-size:13px}
+ .transport{gap:5px}#play{padding:0 13px}#time{font-size:12px}
+ #restart{width:29px}.mode nav button{padding:7px 2px}
+ .transport select{padding:4px;width:73px}
+ .movie #coords{font-size:11px}
+}
+@media(max-width:365px){
+ .mode #movie,.mode nav button{font-size:12px}#movie:before{display:none}
+ .opts label{gap:3px}.opts{font-size:12px}
+ .movie #chapters small{font-size:10px}.movie #chapters button{font-size:12px}
+ #player{padding-inline:9px}#time{font-size:11px}
+ .transport select{width:62px;font-size:13px}#play{font-size:13px;padding-inline:10px}
+ .movie .nav button{padding-inline:8px}
+}
+
+@media(min-width:891px){
+ main:has(.movie){padding-top:clamp(14px,calc(12svh - 74px),36px)}
+ main:has(.movie) header{margin-bottom:14px}
+ .movie aside{padding:clamp(18px,2vw,30px);gap:clamp(10px,1.5vh,15px)}
+ .movie .stage{height:clamp(340px,calc(100svh - 316px),790px)}
+ .movie #chapters button{padding-block:7px}
+}
+@media(min-width:891px) and (max-height:825px){
+ .movie aside{padding:16px 22px;gap:9px}
+ .movie .bar,.movie .opts{padding-block:9px}
+ .movie #chapters button{padding-block:5px}
+ .movie #codebox pre{height:85px;padding-block:8px}
+ .movie #codebox>div{padding-block:7px}
+ .movie #heading{font-size:23px;margin:0 0 4px}
+ .movie #explanation{font-size:14px;line-height:1.65;min-height:4.95em}
+ .movie .stage{height:clamp(312px,calc(100svh - 280px),560px)}
+}
+@media(min-width:891px) and (max-height:690px){
+ .movie aside{padding:12px 15px;gap:7px}
+ .movie #chapters button{padding-block:3px}
+ .movie #hint{display:none}
+ .movie #codebox pre{height:66px}
+ .movie .stage{height:clamp(255px,calc(100svh - 260px),435px)}
+}
 </style>
 </head>
 <body>
 <main>
 <header>
 <div><div class="eyebrow">MONA LISA &nbsp; / &nbsp; SVG</div><h1>《蒙娜丽莎》的图层拆解</h1></div>
-<nav aria-label="选择观察部位"></nav>
+<div class="mode"><button id="movie" title="从空白画布自动绘制整幅画">逐笔播放</button><nav aria-label="选择观察部位"></nav></div>
 </header>
 <div class="layout">
 <figure>
 <div class="bar"><b id="focus"></b><code id="coords"></code></div>
 <div id="stage" class="stage">
+</div>
+<div id="player" hidden>
+<input type="range" id="seek" min="0" value="0" step="1" aria-label="全画绘制进度">
+<div class="transport">
+<button id="play" type="button">播放</button>
+<button id="restart" type="button" title="从空白画布重播" aria-label="从头播放">↻</button>
+<span id="time"></span>
+<select id="speed" aria-label="播放速度" title="播放速度">
+<option value="step">逐笔</option><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option><option value="16">16×</option>
+</select>
+</div>
 </div>
 <div class="opts">
 <label><input id="wire" type="checkbox">只看轮廓</label>
@@ -88,9 +188,10 @@ summary{cursor:pointer;color:#254b42;padding:8px 0;width:fit-content}
 </div>
 </figure>
 <aside>
-<div class="step-head"><span>拖动查看绘制顺序</span><output id="stepCount"></output></div>
+<div class="step-head"><span id="trackLabel">拖动查看绘制顺序</span><output id="stepCount"></output></div>
 <input type="range" min="0" value="0" id="range" aria-label="绘制阶段">
 <div id="steps"></div>
+<div id="chapters" aria-label="跳转至绘制章节" hidden></div>
 <div aria-live="polite"><h2 id="heading"></h2><p id="explanation"></p></div>
 <div id="codebox"><div><span>Mona-Lisa-Refined.svg</span><span id="line"></span></div><pre id="snippet"></pre></div>
 <p id="hint"></p>
@@ -99,6 +200,7 @@ summary{cursor:pointer;color:#254b42;padding:8px 0;width:fit-content}
 </div>
 <section>
 <h3>精修版源码核对</h3>
+<p>全画播放按源码顺序展示 8,991 个图形。每个可绘制的路径、椭圆或矩形计一笔，定义区的 19 条裁切路径单独统计。常规速度下，一帧可能包含多笔。选择「逐笔」可依次查看每个图形。</p>
 <div class="audit" id="audit"></div>
 <p>页面内嵌精修版 SVG 源码，按文件中的绘制顺序分段显示。行号对应交付的 SVG。轮廓模式会临时去掉填色、滤镜和裁切，画出几何边界，用青色标出示例对应的笔触。下方的检查数字由浏览器直接统计。</p>
 <details><summary>展开原始 SVG 源码</summary><pre id="source"></pre></details>
@@ -10245,14 +10347,264 @@ function button(text,action){
  b.onclick=action;
  return b;
 }
-function updateOptions(){
- const wireframe=byId('wire').checked;
- stage.classList.toggle('wire',wireframe);
- stage.classList.toggle('flat',!byId('soft').checked);
- byId('soft').disabled=wireframe;
- byId('grainToggle').disabled=wireframe||view.steps[position][1]<10064;
- byId('grain').style.display=byId('grainToggle').checked&&view.steps[position][1]===10064?'':'none';
+// Playback and the existing close-up views share one copy of the SVG.
+const movie=byId('movie'),seek=byId('seek'),speed=byId('speed'),play=byId('play');
+const total=shapes.length,fullView=views[4];
+const format=n=>n.toLocaleString('en-US');
+const clock=ms=>Math.floor(ms/60000)+':'+String(Math.floor(ms/1000)%60).padStart(2,'0');
+const chapters=[
+ [795,'天空','先铺一层天空','从空白画布开始。第一笔是天空的渐变矩形，再用四块透明的椭圆铺出光线。细长的闭合曲线在上方拉出云丝。'],
+ [933,'远山','山脊从薄雾中浮现','两条长路径勾出天际线。先铺浅色的远山，再用裁切路径约束山石上的短笔触，留下参差的轮廓。'],
+ [1782,'湖水','让湖面与山石分开','两片湖水各有一块渐变底色。短而平的水纹和陡直的山石笔触方向不同，近处的树丛由细小的椭圆点成。'],
+ [6201,'石桥','在远处架起一座桥','留意画面右侧的拱桥。桥洞的弧线连在同一条路径里。坡地上的草木画完，深色栏杆从下方托住构图。'],
+ [7200,'衣饰','定下人物的轮廓','用一条闭合路径铺出半身剪影。再画颈胸、衣襟、刺绣与披肩，沿着肩和手臂的走向勾出衣褶。'],
+ [8370,'头发','在面纱下铺开长发','先落下整片深色头发，再把弯曲的发丝叠在底色上。明暗相间的长线从发顶一路垂到肩头。'],
+ [8915,'脸部','用光影塑造面容','从下颌投影开始，沿额头和面颊铺出肤色。不同角度的渐变椭圆在眉骨、眼窝与鼻梁两侧交叠。'],
+ [9104,'眼神','让两只眼睛看向同一处','先画画面左侧的眼睛，接着画右眼。眼睑限制了虹膜露出的部分，细短的放射线和两点反光带来神采。'],
+ [9217,'微笑','在嘴角留下笑意','先给唇面铺色，再用宽窄两笔描出唇缝。两侧嘴角的高度和阴影略有不同，周围的淡色笔触柔化了表情。'],
+ [9372,'袖口','给双手留出位置','先用长曲线勾出椅背和扶手，再加上近处和远处的袖口。接下来的手指会压在这层衣料上。'],
+ [9699,'双手','让两只手交叠起来','先画搭在扶手上的手，再画上方手指投下的阴影。手背遮住部分暗带，露出的边缘交代了两手的距离。'],
+ [9947,'收尾','让光线贯穿全画','补上肩头的几缕卷发，叠加薄薄的透明色层。最后收暗四角，给画面覆上由浏览器计算的细颗粒。']
+];
+// Milliseconds for each range of source lines. Give contours and facial details
+// more time than repeated marks in the clouds, vegetation and embroidery.
+const pacing=[
+ [795,1400],[796,1300],[801,1800],[933,1500],[939,700],[941,1700],[1390,700],[1392,1400],
+ [1782,600],[1783,2200],[2299,600],[2300,4600],[6201,700],[6202,2300],[7154,900],[7155,800],
+ [7200,1700],[7201,1400],[7254,1100],[7255,1700],[7284,900],[7285,3300],[7896,800],[7897,1800],[8083,800],[8084,2400],
+ [8370,1600],[8372,6200],[8915,900],[8927,1700],[8929,3800],[9028,1600],[9061,2600],
+ [9104,5500],[9159,5300],[9217,1600],[9233,1100],[9235,950],[9236,950],[9237,2100],[9262,3800],
+ [9372,2200],[9475,800],[9476,1800],[9580,750],[9581,1800],
+ [9699,750],[9701,1450],[9703,4600],[9780,1100],[9785,1700],[9787,7500],
+ [9947,3400],[10019,3400],[10062,1000],[10064,1200]
+];
+// Index n means exactly n finished elements. Index 0 is always a blank sheet.
+const firstAt=line=>drawingLines.findIndex(n=>n>=line);
+const ends=[0];
+let elapsed=800;
+for(let i=0;i<pacing.length;i++){
+ const [line,duration]=pacing[i],a=firstAt(line),b=i+1<pacing.length?firstAt(pacing[i+1][0]):total;
+ if(a<0||b<=a)throw Error('Empty playback interval '+line);
+ for(let k=a;k<b;k++)ends[k+1]=elapsed+duration*(k+1-a)/(b-a);
+ elapsed+=duration;
 }
+const duration=ends[total];
+seek.max=duration;
+const jumps=chapters.map(([line])=>firstAt(line));
+let lastEnd=false,watching=false,running=false,dragging=false,frame=0,stamp=0,at=0,visible=total,shown=-1,part=-1;
+let selected=null,animating=null;
+const labels=byId('chapters');
+const parts=chapters.map(([,label],i)=>{
+ const b=button(label,()=>{
+  const begin=ends[jumps[i]];
+  showTime(i===0?0:running?begin+1:ends[jumps[i]+1]);
+  stamp=performance.now();
+ });
+ const mark=document.createElement('small');
+ mark.textContent=clock(ends[jumps[i]]);
+ b.append(mark);
+ return b;
+});
+labels.append(...parts);
+function updateOptions(){
+ const wire=byId('wire').checked;
+ stage.classList.toggle('wire',wire);
+ stage.classList.toggle('flat',!byId('soft').checked);
+ byId('soft').disabled=wire;
+ byId('grainToggle').disabled=wire||visible<total;
+ byId('grain').style.display=visible===total&&byId('grainToggle').checked?'':'none';
+}
+function clearTrace(){
+ if(!animating)return;
+ const el=animating;
+ for(const key of ['opacity','stroke-opacity','stroke','stroke-width','stroke-dasharray','stroke-dashoffset','fill-opacity','clip-path'])el.style.removeProperty(key);
+ el.removeAttribute('pathLength');
+ animating=null;
+}
+// Animate the current shape only. Never change its d, transform or original paint.
+function trace(el,f){
+ animating=el;
+ if(el.localName==='path'){
+  const fill=el.getAttribute('fill')!=='none';
+  if(fill){
+   el.style.fillOpacity=Math.max(0,(f-.48)/.52);
+   el.style.stroke='#d4aa64';
+   el.style.strokeWidth='1.7';
+   el.style.strokeOpacity=Math.min(1,(1-f)*6);
+  }
+  el.setAttribute('pathLength','1');
+  el.style.strokeDasharray='1 1';
+  el.style.strokeDashoffset=1-Math.min(1,f/(fill ? .78 : 1));
+ }else if(el.localName==='rect'&&el!==byId('grain')&&el.getAttribute('fill')!=='url(#vignette)'){
+  el.style.clipPath='inset(0 '+(100-f*100)+'% 0 0) fill-box';
+ }else el.style.opacity=(+el.getAttribute('opacity')||1)*f;
+}
+function paint(count,highlight){
+ clearTrace();
+ // Only touch elements crossed since the last frame, even on a reverse seek.
+ while(visible<count)shapes[visible++].style.removeProperty('display');
+ while(visible>count)shapes[--visible].style.display='none';
+ if(selected!==highlight){
+  selected?.classList.remove('selected-stroke');
+  selected=highlight;
+  selected?.classList.add('selected-stroke');
+ }
+}
+function snippet(line){
+ byId('line').textContent=line?'第 '+line+' 行':'落笔前';
+ byId('snippet').textContent=lines[(line||1)-1];
+ byId('snippet').scrollTop=0;
+}
+function finished(t){
+ let lo=0,hi=total;
+ while(lo<hi){
+  const mid=Math.ceil((lo+hi)/2);
+  if(ends[mid]>t)hi=mid-1;else lo=mid;
+ }
+ return lo;
+}
+function showTime(value){
+ at=Math.min(duration,Math.max(0,value));
+ const k=finished(at);
+ const start=k?ends[k]:800;
+ const span=ends[k+1]-start;
+ const active=at>start&&k<total;
+ const count=active?k+1:k;
+ let chapter=chapters.length-1;
+ while(chapter&&jumps[chapter]>=count)chapter--;
+ const end=at===duration;
+ paint(count,shapes[count-1]);
+ if(active&&span>=45){
+  const el=shapes[k];
+  if(el.localName==='path'&&el.getAttribute('fill')!=='none'&&span<200){
+   animating=el;
+   el.style.opacity=(+el.getAttribute('opacity')||1)*(at-start)/span;
+  }else trace(el,(at-start)/span);
+ }
+ seek.value=Math.round(at);
+ seek.style.setProperty('--played',100*at/duration+'%');
+ const timeLabel=clock(at)+' / '+clock(duration);
+ if(byId('time').textContent!==timeLabel)byId('time').textContent=timeLabel;
+ if(count!==shown||part!==chapter||lastEnd!==end){
+  lastEnd=end;
+  shown=count;
+  const [,label,title,description]=chapters[chapter];
+  const progress=format(count)+' / '+format(total)+' 笔';
+  seek.setAttribute('aria-valuetext',progress+'，'+label);
+  byId('coords').textContent=progress;
+  byId('focus').textContent=!count?'空白画布':end?'全画完成':'全画　·　'+label;
+  byId('stepCount').textContent=(chapter+1)+' / '+chapters.length;
+  byId('prev').disabled=!count;
+  byId('complete').disabled=byId('next').disabled=end;
+  snippet(drawingLines[count-1]);
+  if(part!==chapter){
+   part=chapter;
+   parts.forEach((el,i)=>el.setAttribute('aria-pressed',i===chapter));
+   byId('heading').textContent=title;
+   byId('explanation').textContent=description;
+  }
+  updateOptions();
+ }
+ if(end&&!dragging)pause();
+ else if(!running)play.textContent=at?'继续':'播放';
+}
+function pause(){
+ running=false;
+ cancelAnimationFrame(frame);
+ play.classList.remove('running');
+ play.textContent=at===duration?'重播':at?'继续':'播放';
+}
+function tick(now){
+ if(!running||dragging||document.hidden)return;
+ const delta=Math.max(0,now-stamp);
+ if(speed.value==='step'){
+  // In strict mode even a slow renderer displays each individual element.
+  if(delta>=125){
+   stamp=now;
+   showTime(ends[finished(at)+1]);
+  }
+ }else{
+  stamp=now;
+  showTime(at+delta*Number(speed.value));
+ }
+ if(running)frame=requestAnimationFrame(tick);
+}
+function schedule(){
+ cancelAnimationFrame(frame);
+ stamp=performance.now();
+ if(running&&!dragging&&!document.hidden)frame=requestAnimationFrame(tick);
+}
+function start(){
+ if(at===duration)showTime(0);
+ running=true;
+ play.classList.add('running');
+ play.textContent='暂停';
+ schedule();
+}
+function nudge(direction){
+ pause();
+ const previous=finished(at);
+ const offset=direction<0&&at>ends[previous]?0:direction;
+ showTime(ends[Math.max(0,Math.min(total,previous+offset))]);
+}
+function mode(on){
+ watching=on;
+ pause();
+ dragging=false;
+ document.querySelector('.layout').classList.toggle('movie',on);
+ movie.setAttribute('aria-pressed',on);
+ for(const id of ['player','chapters'])byId(id).hidden=!on;
+ steps.hidden=range.hidden=on;
+ byId('trackLabel').textContent=on?'绘制章节':'拖动查看绘制顺序';
+ byId('prev').textContent=on?'← 上一笔':'← 上一步';
+ byId('next').textContent=on?'下一笔 →':'下一步 →';
+}
+function playMovie(){
+ mode(true);
+ view=fullView;
+ stage.classList.remove('wide','square');
+ artwork.setAttribute('viewBox',view.region.join(' '));
+ for(const b of menu.children)b.setAttribute('aria-pressed',false);
+ shown=part=-1;
+ showTime(0);
+ speedHint();
+ start();
+}
+function speedHint(){
+ byId('hint').textContent=speed.value==='step'
+  ?'逐笔模式每秒最多绘制 8 笔，不跳笔。时间按标准速度标记。暂停后可用方向键逐笔查看。'
+  :'拖动进度条或点选章节可跳转。选择「逐笔」能看清每个图形，按空格暂停，左右键逐笔查看。';
+}
+movie.onclick=playMovie;
+play.onclick=()=>running?pause():start();
+byId('restart').onclick=()=>{showTime(0);start()};
+speed.onchange=()=>{speedHint();schedule()};
+seek.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return;
+ dragging=true;
+ seek.setPointerCapture(e.pointerId);
+ schedule();
+};
+seek.onlostpointercapture=()=>{
+ dragging=false;
+ if(at===duration)pause();else schedule();
+};
+seek.oninput=()=>{showTime(Number(seek.value));stamp=performance.now()};
+document.addEventListener('visibilitychange',schedule);
+document.addEventListener('keydown',e=>{
+ if(!watching||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('select,textarea,input:not(#seek),summary,a'))return;
+ if(e.code==='Space'&&!e.target.matches('button')){
+  e.preventDefault();
+  if(!e.repeat)play.click();
+ }else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+  e.preventDefault();
+  nudge(e.key==='ArrowLeft'?-1:1);
+ }else if(e.target===seek&&(e.key==='Home'||e.key==='End')){
+  e.preventDefault();
+  pause();
+  showTime(e.key==='Home'?0:duration);
+ }
+});
 function reveal(index){
  position=Math.min(Math.max(+index,0),view.steps.length-1);
  const [caption,limit,example,title,explanation,hint]=view.steps[position];
@@ -10262,24 +10614,17 @@ function reveal(index){
  byId('focus').textContent=view.name+'　·　'+caption;
  byId('heading').textContent=title;
  byId('explanation').textContent=explanation;
- byId('line').textContent='第 '+example+' 行';
- byId('snippet').textContent=lines[example-1];
- byId('snippet').scrollTop=0;
+ snippet(example);
  byId('hint').textContent=hint;
  byId('prev').disabled=position===0;
  byId('complete').disabled=position===view.steps.length-1;
  byId('next').disabled=position===view.steps.length-1;
  [...steps.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===position));
- shapes.forEach((shape,i)=>{
-   const visible=drawingLines[i]<=limit;
-   if(drawingLines[i]===example)shape.classList.add('selected-stroke');
-   else if(shape.classList.contains('selected-stroke'))shape.classList.remove('selected-stroke');
-   if(visible&&shape.style.display==='none')shape.style.removeProperty('display');
-   else if(!visible&&shape.style.display!=='none')shape.style.display='none';
- });
+ paint(drawingLines.filter(n=>n<=limit).length,shapes[drawingLines.indexOf(example)]);
  updateOptions();
 }
 function inspect(index){
+ mode(false);
  view=views[index];
  const box=view.region.join(' ');
  artwork.setAttribute('viewBox',box);
@@ -10293,14 +10638,14 @@ function inspect(index){
 }
 views.forEach((item,i)=>menu.append(button(item.name,()=>inspect(i))));
 range.oninput=()=>reveal(range.value);
-byId('next').onclick=()=>reveal(position+1);
-byId('prev').onclick=()=>reveal(position-1);
-byId('complete').onclick=()=>reveal(range.max);
+byId('next').onclick=()=>watching?nudge(1):reveal(position+1);
+byId('prev').onclick=()=>watching?nudge(-1):reveal(position-1);
+byId('complete').onclick=()=>watching?showTime(duration):reveal(range.max);
 for(const input of document.querySelectorAll('input[type=checkbox]')) input.onchange=updateOptions;
 document.querySelector('details').ontoggle=event=>{
  if(event.target.open&&!byId('source').textContent)byId('source').textContent=lines.map((line,i)=>String(i+1).padStart(5)+'  '+line).join('\n');
 };
-inspect(0);
+playMovie();
 </script>
 </body>
 </html>

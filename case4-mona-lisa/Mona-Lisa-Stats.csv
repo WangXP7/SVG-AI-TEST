@@ -1,0 +1,30 @@
+﻿统计项,原版 Mona-Lisa.svg,精修版 Mona-Lisa-Refined.svg
+文件字节数,1228621,1391458
+文件大小 (MiB),1.17,1.33
+源码行数,9475,10065
+路径 path,5710,5726
+定义区内的路径,19,19
+实际绘制的路径,5691,5707
+椭圆 ellipse,3062,3278
+矩形 rect,6,6
+实际绘制图形合计,8759,8991
+径向渐变 radialGradient,369,594
+线性渐变 linearGradient,46,54
+渐变合计,415,648
+渐变色标 stop,1707,3533
+图形分组 g,121,140
+裁切路径 clipPath,19,19
+滤镜 filter,33,120
+高斯模糊 feGaussianBlur,32,119
+程序噪声 feTurbulence,1,1
+颜色矩阵 feColorMatrix,1,1
+嵌入或引用图像元素 image 与 feImage,0,0
+Base64 图片,0,0
+外部图片依赖,0,0
+JavaScript 脚本 script,0,0
+嵌入文档 foreignObject,0,0
+单像素矩形,0,0
+风景组 landscape 的图形,6319,6319
+肖像组 portrait 的图形,316,316
+独立明暗组 light-and-shadow 的图形,0,108
+双手组 left-hand 与 right-hand 的图形,96,220

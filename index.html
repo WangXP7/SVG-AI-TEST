@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SVG-AI-TEST · AI Agent × 大模型 交叉验证画廊</title>
-<meta name="description" content="两个 SVG 生成案例在不同 AI Agent + 大模型下的交叉验证对比：SVG 源文件、渲染图片与生成视频。">
+<meta name="description" content="四个生成案例在不同 AI Agent + 大模型下的交叉验证对比：SVG 源文件、渲染图片与生成视频。">
 <style>
 :root{--bg:#0d1220;--panel:#141b2d;--panel2:#1a2338;--line:#27324e;--tx:#e8edf7;--mut:#93a0bd;
 --acc:#6ea8fe;--acc2:#b08cff;--ok:#3ecf8e;--warn:#f0a24b;--video:#ff7d9c;--html:#5ad0c8;--img:#8fa8ff}
@@ -82,16 +82,101 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:26px 0 40px;colo
 #lb .cap{color:#c6d2ea;font-size:14px}
 #lb .x{position:absolute;right:18px;top:14px;font-size:26px;color:#c6d2ea;cursor:pointer;background:none;border:0}
 @media(max-width:560px){.grid{grid-template-columns:1fr}}
+
+#case4{padding-top:22px}
+#case4 .case-h{justify-content:space-between;align-items:center}
+#case4 .case-desc{margin:4px 0 8px}
+#case4 details{margin:0;align-self:center;background:transparent;border:none}
+#case4 details summary{padding:5px 0;color:var(--mut);font-size:13px}
+#case4 details pre{padding:10px;border:1px solid var(--line);border-radius:10px}
+.compare-bar:not([hidden]){display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;align-items:center}
+.compare-bar details[open]{flex-basis:100%}
+#case4 .case-h a{font-size:14px}
+.portrait-controls{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.portrait-controls button,.portrait-close{
+  font:inherit;font-size:14px;line-height:1.4;color:#c6d2ea;cursor:pointer;
+  border:1px solid var(--line);border-radius:999px;background:var(--panel);padding:7px 16px
+}
+.portrait-controls button:hover,.portrait-close:hover{border-color:var(--acc)}
+.portrait-controls button[aria-pressed="true"]{color:#fff;background:#304d81;border-color:#82b1ff}
+#case4 .portrait-controls{margin:0}
+#case4 .grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:clamp(530px,calc(134vh - 340px),1040px);margin:auto;gap:16px;padding-top:12px}
+#case4 .grid[data-detail]{max-width:100%}
+#case4 .grid[data-detail="face"]{max-width:clamp(580px,calc(154vh - 380px),1080px)}
+#case4 .card{min-width:0}
+#case4 .preview{aspect-ratio:var(--view-ratio,960/1431);background:#0b101d}
+#case4 .preview img{object-fit:fill;position:absolute;inset:0}
+#case4 .portrait-open{position:absolute;inset:0;background:none;border:0;cursor:zoom-in}
+#case4 .portrait-open:focus-visible{outline:3px solid var(--acc);outline-offset:-4px}
+#case4 .preview.broken img{display:none}
+#case4 h3{font-size:15px;font-weight:600;padding:9px 16px;border-bottom:1px solid var(--line)}
+#case4 .card:last-child h3{color:#a8ccff}
+#case4 .links{margin-top:auto;flex-wrap:wrap;row-gap:4px}
+#case4 .extras .thumb img{object-fit:contain}
+#case4 .extras .thumb{width:42px;height:60px}
+#case4 .extras a{font-size:13px}
+#portrait-dialog{
+  border:0;color:var(--tx);background:#080d17;margin:auto;max-width:none;max-height:none;
+  width:100vw;height:100vh;height:100dvh;overflow:auto
+}
+#portrait-dialog[open]{display:flex;flex-direction:column;align-items:center;gap:12px;padding:14px}
+#portrait-dialog::backdrop{background:#080d17}
+.portrait-toolbar{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.portrait-close{margin-left:8px}
+.portrait-stage{width:100%;min-height:0;flex:1;display:grid;place-items:center;container-type:size}
+.portrait-stage img{
+  display:block;width:min(100cqw,calc(100cqh * var(--view-scale)));
+  height:auto;aspect-ratio:var(--view-ratio);object-fit:fill;max-height:100%;border-radius:6px
+}
+body:has(#portrait-dialog[open]){overflow:hidden}
+@media(max-width:720px){
+  #case4 .grid{gap:8px}
+  #case4{padding-top:15px}
+  #case4 h2{font-size:19px}
+  #case4 .case-h{gap:4px}
+  #case4 .case-h a{font-size:12px}
+  #case4 .case-desc{font-size:12px}
+  #case4 details summary{font-size:12px;padding:1px 0}
+  #case4 .portrait-controls{justify-content:space-between}
+  #case4 .compare-bar:not([hidden]){gap:6px}
+  #case4 .card{border-radius:10px}
+  #case4 figcaption{padding:10px}
+  #case4 .fname,#case4 .note{display:none}
+  #case4 h3{font-size:14px;padding:7px 10px}
+  #case4 .agent{font-size:13px}
+  #case4 .rbtn{width:25px;height:25px;top:5px;right:5px}
+  .portrait-controls{gap:4px}
+  .portrait-controls button,.portrait-close{font-size:13px;padding:8px 11px}
+  #case4 .links{gap:6px;font-size:12px}
+  #case4 .extras .thumb{width:28px;height:42px}
+  .portrait-toolbar{gap:8px}
+  #portrait-dialog[open]{padding:10px;gap:6px}
+}
+@media(max-width:920px), (max-height:580px){
+  nav .wrap{gap:5px;padding:6px 12px;justify-content:center}
+  nav a.case{padding:4px 6px;font-size:12px;flex-shrink:0}
+  nav .case:first-child span{display:none}
+  nav a.case{width:calc(50% - 4px);text-align:center}
+  nav .filters{margin:0 auto;flex-wrap:nowrap;flex-shrink:0;gap:4px}
+  nav .filters button{padding:5px 10px;font-size:12px}
+}
+@media(min-width:720px) and (max-width:920px){nav a.case{width:auto}}
+@media(max-width:370px){
+  .portrait-controls button,.portrait-close{padding:7px 8px}
+  #case4 .agent{font-size:12px}
+  #case4 .badges time{font-size:10px;padding-inline:4px}
+  #case4 .links{flex-direction:column}
+}
 </style>
 </head>
 <body>
 <header class="wrap">
   <h1>SVG-AI-TEST</h1>
   <div class="sub">AI Agent × 大模型 交叉验证对比 —— 同一组题目，各家成品一览（SVG 源文件 · 渲染图片 · 生成视频 · 交互页）</div>
-  <div class="stats"><span>4 个测试案例 · 25+ 组 Agent / 模型 · 22 份 SVG · 23 张图片/动图 · 2 段视频 · 5 个交互页 · 4 份文档 · 共约 44 MB</span></div>
+  <div class="stats"><span>4 个测试案例 · 25+ 组 Agent / 模型 · 23 份 SVG · 24 张图片/动图 · 2 段视频 · 5 个交互页 · 4 份文档 · 共约 48 MB</span></div>
 </header>
 <nav><div class="wrap">
-  <a class="case" href="#case1">案例一 · 复杂多层 SVG（大秦御号客机）</a>
+  <a class="case" href="#case1">案例一 · 复杂多层 SVG<span>（大秦御号客机）</span></a>
   <a class="case" href="#case2">案例二 · 鹈鹕骑自行车</a>
   <a class="case" href="#case3">案例三 · 黑悟空风成图</a>
   <a class="case" href="#case4">案例四 · 蒙娜丽莎</a>
@@ -398,28 +483,81 @@ Qwen 与 ChatGPT 的纯视觉差距只有 0.4 分，属于同一梯队：Qwen �
   </div>
 </section>
 <section id="case4">
-  <div class="case-h"><h2>🎨 案例四 · 蒙娜丽莎</h2></div>
-  <p class="case-desc">用 SVG 描绘达·芬奇的《蒙娜丽莎》，从人物的微笑、交叠的双手到远处的山谷与石桥，均以矢量路径和渐变绘制。</p>
-  <details><summary>📜 查看完整提示词</summary><pre>用SVG描绘一张蒙娜丽莎</pre></details>
+  <div class="case-h">
+    <h2>🎨 案例四 · 蒙娜丽莎</h2>
+    <a href="https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg" target="_blank" rel="noopener">原作参考 ↗</a>
+  </div>
+  <p class="case-desc">选择部位同步对照。点图放大后可切换版本。</p>
+  <div class="compare-bar">
+    <div class="portrait-controls" id="portrait-views" role="group" aria-label="对比部位">
+      <button type="button" data-view="all" aria-pressed="true">全图</button>
+      <button type="button" data-view="face" aria-pressed="false">脸部</button>
+      <button type="button" data-view="eyes" aria-pressed="false">眼神</button>
+      <button type="button" data-view="smile" aria-pressed="false">微笑</button>
+      <button type="button" data-view="hands" aria-pressed="false">双手</button>
+    </div>
+    <details><summary>📜 查看完整提示词</summary><pre>原版
+用SVG描绘一张蒙娜丽莎
+
+精修版
+继续基于git优化这张蒙娜丽莎的SVG，重点把脸部、眼神、微笑和双手画得更接近原作，保留原版，优化版也上传到项目站点，方便对比查看。</pre></details>
+  </div>
   <div class="grid">
     <figure class="card" data-type="svg">
-      <div class="preview zoom" data-kind="svg" data-src="case4-mona-lisa/Mona-Lisa.svg" data-full="case4-mona-lisa/Mona-Lisa.svg" tabindex="0">
-        <img class="media" loading="lazy" decoding="async" src="case4-mona-lisa/Mona-Lisa.svg" alt="蒙娜丽莎" onerror="this.closest('.preview').classList.add('broken')">
-        <button class="rbtn" title="重新加载本框" onclick="reloadPreview(this)">↻</button>
+      <h3>原版</h3>
+      <div class="preview" data-kind="svg" data-src="case4-mona-lisa/Mona-Lisa.svg" data-full="case4-mona-lisa/Mona-Lisa.svg">
+        <img class="media" loading="lazy" decoding="async" src="case4-mona-lisa/Mona-Lisa.svg" alt="蒙娜丽莎 · 原版" onerror="this.closest('.preview').classList.add('broken')">
+        <button type="button" class="portrait-open" aria-label="放大原版"></button>
+        <button class="rbtn" title="重新加载本框" aria-label="重新加载原版">↻</button>
       </div>
       <figcaption>
         <div class="agent">Codex · 蒙娜丽莎</div>
         <div class="fname">Mona-Lisa.svg</div>
         <div class="badges">
           <time class="b" datetime="2026-12-29" title="文件最近一次 Git 提交（北京时间）">提交于 2026-12-29</time>
-          <span class="b ok">.svg</span><span class="b ">1.2 MB</span><span class="b ok">XML 有效</span><span class="b ">960 1431</span>
+          <span class="b ok">.svg</span><span class="b">1.2 MB</span><span class="b ok">XML 有效</span><span class="b">960 × 1431</span>
         </div>
-        <p class="note">面容、双手、服饰与风景分组绘制，可独立编辑。附 960×1431 PNG 渲染图。</p>
-        <div class="extras"><a class="thumb" href="case4-mona-lisa/Mona-Lisa.png" target="_blank" rel="noopener" title="Mona-Lisa.png"><img loading="lazy" src="thumbs/case4-mona-lisa/Mona-Lisa.png.jpg" alt="Mona-Lisa.png"></a></div>
+        <p class="note">初版矢量肖像，面容、双手、服饰与风景分组绘制。</p>
+        <div class="extras">
+          <a class="thumb" href="case4-mona-lisa/Mona-Lisa.png" target="_blank" rel="noopener" title="Mona-Lisa.png"><img loading="lazy" src="thumbs/case4-mona-lisa/Mona-Lisa.png.jpg" alt="原版 PNG"></a>
+          <a href="case4-mona-lisa/Mona-Lisa.png" target="_blank" rel="noopener">渲染图 ↗</a>
+        </div>
         <div class="links"><a href="case4-mona-lisa/Mona-Lisa.svg" target="_blank" rel="noopener">查看原文件 ↗</a><a href="case4-mona-lisa/Mona-Lisa.svg" download>下载</a></div>
       </figcaption>
     </figure>
+    <figure class="card" data-type="svg">
+      <h3>精修版</h3>
+      <div class="preview" data-kind="svg" data-src="case4-mona-lisa/Mona-Lisa-Refined.svg" data-full="case4-mona-lisa/Mona-Lisa-Refined.svg">
+        <img class="media" loading="lazy" decoding="async" src="case4-mona-lisa/Mona-Lisa-Refined.svg" alt="蒙娜丽莎 · 精修版" onerror="this.closest('.preview').classList.add('broken')">
+        <button type="button" class="portrait-open" aria-label="放大精修版"></button>
+        <button class="rbtn" title="重新加载本框" aria-label="重新加载精修版">↻</button>
+      </div>
+      <figcaption>
+        <div class="agent">Codex · 蒙娜丽莎</div>
+        <div class="fname">Mona-Lisa-Refined.svg</div>
+        <div class="badges">
+          <time class="b" datetime="2026-12-29" title="文件最近一次 Git 提交（北京时间）">提交于 2026-12-29</time>
+          <span class="b ok">.svg</span><span class="b">1.3 MB</span><span class="b ok">XML 有效</span><span class="b">960 × 1431</span>
+        </div>
+        <p class="note">重绘眼睑与虹膜，收淡嘴角，调整两手交叠处的指形和投影。</p>
+        <div class="extras">
+          <a class="thumb" href="case4-mona-lisa/Mona-Lisa-Refined.png" target="_blank" rel="noopener" title="Mona-Lisa-Refined.png"><img loading="lazy" src="thumbs/case4-mona-lisa/Mona-Lisa-Refined.png.jpg" alt="精修版 PNG"></a>
+          <a href="case4-mona-lisa/Mona-Lisa-Refined.png" target="_blank" rel="noopener">渲染图 ↗</a>
+        </div>
+        <div class="links"><a href="case4-mona-lisa/Mona-Lisa-Refined.svg" target="_blank" rel="noopener">查看原文件 ↗</a><a href="case4-mona-lisa/Mona-Lisa-Refined.svg" download>下载</a></div>
+      </figcaption>
+    </figure>
   </div>
+  <dialog id="portrait-dialog" aria-label="蒙娜丽莎放大对照">
+    <div class="portrait-toolbar">
+      <div class="portrait-controls" role="group" aria-label="作品版本">
+        <button type="button" data-version="0" aria-pressed="true">原版</button>
+        <button type="button" data-version="1" aria-pressed="false">精修版</button>
+        <button type="button" class="portrait-close" aria-label="关闭对照">关闭 ✕</button>
+      </div>
+    </div>
+    <div class="portrait-stage"><img alt=""></div>
+  </dialog>
 </section>
 </main>
 
@@ -444,7 +582,7 @@ function alignCaseLinks(){
   });
 }
 alignCaseLinks();
-window.addEventListener('resize', alignCaseLinks);
+new ResizeObserver(alignCaseLinks).observe(navigation);
 const cards=[...document.querySelectorAll('.card')];
 document.getElementById('filters').addEventListener('click',e=>{
   if(e.target.tagName!=='BUTTON')return;
@@ -493,6 +631,102 @@ document.querySelectorAll('.preview.zoom').forEach(p=>{
 });
 lb.addEventListener('click',e=>{if(e.target===lb)lbClose();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')lbClose();});
+
+function setupPortraitComparison(){
+  const section = document.getElementById('case4');
+  const grid = section.querySelector('.grid');
+  const previews = [...grid.querySelectorAll('.preview')];
+  const controls = document.getElementById('portrait-views');
+  const dialog = document.getElementById('portrait-dialog');
+  const focusControls = controls.cloneNode(true);
+  focusControls.removeAttribute('id');
+  dialog.querySelector('.portrait-toolbar').append(focusControls);
+  const picture = dialog.querySelector('img');
+  const views = {
+    all: [0, 0, 960, 1431],
+    face: [299, 148, 307, 397],
+    eyes: [325, 277, 228, 114],
+    smile: [359, 389, 140, 100],
+    hands: [196, 1021, 399, 328]
+  };
+  let view = 'all';
+  let version = 0;
+
+  function source(preview){
+    const file = preview.dataset.src;
+    return view === 'all' ? file : file + '#svgView(viewBox(' + views[view].join(',') + '))';
+  }
+  function showVersion(index){
+    version = index;
+    dialog.querySelectorAll('[data-version]').forEach(button => {
+      button.setAttribute('aria-pressed', Number(button.dataset.version) === version);
+    });
+    const preview = previews[version];
+    picture.alt = preview.querySelector('img').alt;
+    picture.src = source(preview);
+  }
+  function selectView(key){
+    view = key;
+    const [, , width, height] = views[key];
+    section.style.setProperty('--view-ratio', width + ' / ' + height);
+    section.style.setProperty('--view-scale', width / height);
+    if(key === 'all') delete grid.dataset.detail;
+    else grid.dataset.detail = key;
+    section.querySelectorAll('[data-view]').forEach(button => {
+      button.setAttribute('aria-pressed', button.dataset.view === view);
+    });
+    for(const preview of previews){
+      preview.classList.remove('broken');
+      preview.querySelector('img').src = source(preview);
+    }
+    if(dialog.open) showVersion(version);
+  }
+
+  section.querySelectorAll('[data-view]').forEach(button => {
+    button.addEventListener('click', () => {
+      selectView(button.dataset.view);
+      if(location.protocol === 'https:' || location.protocol === 'http:'){
+        const url = new URL(location.href);
+        if(view === 'all') url.searchParams.delete('detail');
+        else url.searchParams.set('detail', view);
+        url.hash = 'case4';
+        history.replaceState(null, '', url);
+      }
+    });
+  });
+  previews.forEach((preview, index) => {
+    preview.querySelector('.portrait-open').addEventListener('click', () => {
+      showVersion(index);
+      dialog.showModal();
+      dialog.querySelector('[data-version][aria-pressed="true"]').focus();
+    });
+    preview.querySelector('.rbtn').addEventListener('click', () => {
+      preview.dataset.src = preview.dataset.full + '?r=' + Date.now();
+      preview.classList.remove('broken');
+      preview.querySelector('img').src = source(preview);
+    });
+  });
+  dialog.querySelectorAll('[data-version]').forEach(button => {
+    button.addEventListener('click', () => showVersion(Number(button.dataset.version)));
+  });
+  dialog.querySelector('.portrait-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('keydown', event => {
+    if(event.key === 'ArrowLeft' || event.key === 'ArrowRight'){
+      event.preventDefault();
+      showVersion(1 - version);
+      dialog.querySelector('[data-version][aria-pressed="true"]').focus();
+    }
+  });
+  dialog.addEventListener('close', () => picture.removeAttribute('src'));
+  document.getElementById('filters').addEventListener('click', ()=>{
+    const hidden = previews[0].closest('.card').style.display === 'none';
+    section.querySelector('.compare-bar').hidden = hidden;
+    section.querySelector('.case-desc').hidden = hidden;
+  });
+  const initial = new URLSearchParams(location.search).get('detail');
+  selectView(Object.hasOwn(views, initial) ? initial : 'all');
+}
+setupPortraitComparison();
 </script>
 </body>
 </html>

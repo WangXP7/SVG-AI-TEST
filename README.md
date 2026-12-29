@@ -19,7 +19,8 @@
 │   └── *.html                   # 各 Agent 的独立交互页
 ├── case3-black-myth-heroine/   # 案例三「黑悟空风格成图对比」（原目录 vs黑悟空大女主）
 └── case4-mona-lisa/            # 案例四「蒙娜丽莎」
-    └── Mona-Lisa.svg/.png      # 矢量肖像与渲染图
+    ├── Mona-Lisa.svg/.png          # 原版与渲染图
+    └── Mona-Lisa-Refined.svg/.png  # 精修版与渲染图
 ```
 
 ## 案例
@@ -29,6 +30,6 @@
 | 一 · 复杂多层 SVG | 超长提示词：四发客机 + 孙悟空 + 鹈鹕骑车 + 北极熊 + 秦始皇 + 递归玻璃球等 60 余项硬约束 | SVG / 文生图 / 视频 | ZCode·GLM-5.3-Flash、WorkBuddy·DS4.1-Flash、WorkBuddy·SpaceBunny、豆包 DB 2.1 Pro、Qwen 3.8 Max、GPT-6 Astra Mid、Qoder·Qwen3.8-Flash、DeepSeek 网页版、MiniMax、GPT 文生图、Pavo Agens Video 2.5 |
 | 二 · 鹈鹕骑自行车 | 「海风骑行」：系围巾的鹈鹕骑珊瑚红自行车穿过海边风景 | SVG / 动图 / 图片 / 交互 HTML | 基准原创、GLM-5.1、GPT-4o、GPT-5、GPT-5 mini、GPT-6 Astra、WorkBuddy·DS v4.1 Flash（含 3D 双版）、WorkBuddy·Hy4 Flash（手写 3D SVG）、Luna 5.6 xhigh |
 | 三 · 黑悟空风成图 | 「黑悟空风格性感美女」同题成图 + 评分对比报告 | 图片 | ChatGPT·5.6 Sol xhigh、Qwen 3.8 Max、WorkBuddy·KimiK3、Trae·Seedream、WorkBuddy·Hy3 |
-| 四 · 蒙娜丽莎 | 用SVG描绘一张蒙娜丽莎 | SVG / PNG | Codex |
+| [四 · 蒙娜丽莎](https://wangxp7.github.io/SVG-AI-TEST/#case4) | 用 SVG 描绘蒙娜丽莎，支持原版与精修版的脸部、眼神、微笑和双手对照 | SVG / PNG | Codex |
 
 所有文件按原目录原文件名存档，保证可溯源；主页按「案例 → Agent/模型」分类展示，SVG / 图片 / 视频均可在线预览与下载。
